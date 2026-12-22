@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "tz.massai.pdfconvertorpro",
+        "sha256_cert_fingerprints": ["F1:54:21:7E:78:95:1D:EF:3E:89:6C:E4:F9:2A:03:C5:75:96:AF:08:F0:73:90:18:B5:D6:87:56:CA:00:DC:41"]
+      }
+    }]

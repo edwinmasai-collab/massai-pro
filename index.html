@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1733">
+<meta name="description" content="MASSAI PROFESSIONAL CONVERTOR — fungua, hariri na badilisha PDF. Edwin Brown Massai © 2026">
+<title>MASSAI PROFESSIONAL CONVERTOR</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="splash" class="intro">
+  <div class="in-rings"><i></i><i></i><i></i></div>
+  <div class="in-stage">
+    <div class="in-orbit">
+      <img class="in-f f1" src="img/f_pdf.webp" alt="">
+      <img class="in-f f2" src="img/f_scanner.webp" alt="">
+      <img class="in-f f3" src="img/f_translate.webp" alt="">
+      <img class="in-f f4" src="img/f_video.webp" alt="">
+      <img class="in-f f5" src="img/f_formats.webp" alt="">
+      <img class="in-f f6" src="img/f_mic.webp" alt="">
+      <img class="in-f f7" src="img/f_ocr.webp" alt="">
+    </div>
+    <div class="in-m"><img src="img/intro_m.webp" alt="M"><i class="in-flash"></i></div>
+  </div>
+  <img class="in-title" src="img/intro_title.webp" alt="MASSAI PROFESSIONAL CONVERTOR">
+  <div class="in-tag" id="inTag">Badilisha • Toa • Andika Sauti • Tafsiri • Zaidi…</div>
+  <div class="in-bar"><i></i></div>
+  <div class="in-by">Edwin Brown Massai © 2026</div>
+  <button class="in-skip" id="inSkip">⏭</button>
+</div>
+
+<script src="js/intro.js"></script>
+<header class="topbar">
+  <button class="iconbtn only-mobile" id="btnMenu" aria-label="Menu">☰</button>
+  <div class="brand" data-go="home">
+    <img class="brand-logo blogo" src="img/intro_m.webp" alt="MASSAI">
+    <div class="brand-text">
+      <div class="brand-name">MASSAI <span>PROFESSIONAL</span> CONVERTOR</div>
+      <div class="brand-sub" data-i18n="tagline">Fungua • Hariri • Badilisha PDF</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <div class="langswitch" role="group" aria-label="Language">
+      <button data-lang="sw" class="on">SW</button><button data-lang="en">EN</button>
+    </div>
+    <button class="iconbtn" id="btnTheme" title="Theme">◐</button>
+    <button class="iconbtn" data-go="about" title="About">ⓘ</button>
+  </div>
+</header>
+<div class="flagbar"></div>
+
+<div class="layout">
+  <nav class="sidenav" id="sidenav">
+    <button class="nav on" data-go="home"><i>⌂</i><span data-i18n="nav_home">Nyumbani</span></button>
+    <button class="nav" data-go="scan" id="navScan"><i>📷</i><span data-i18n="nav_scan">Scanner</span></button>
+    <button class="nav" data-go="tx"><i>🎙</i><span data-i18n="nav_tx">Transcriber</span></button>
+    <button class="nav" data-go="tr"><i>🌍</i><span data-i18n="nav_tr">Mtafsiri</span></button>
+    <button class="nav" data-go="reader"><i>📖</i><span data-i18n="nav_reader">Msomaji wa PDF</span></button>
+    <button class="nav" data-go="editor"><i>✎</i><span data-i18n="nav_editor">Hariri PDF</span></button>
+    <button class="nav" data-go="from"><i>⇄</i><span data-i18n="nav_from">PDF kwenda…</span></button>
+    <button class="nav" data-go="to"><i>⇢</i><span data-i18n="nav_to">…kwenda PDF</span></button>
+    <button class="nav" data-go="organize"><i>▦</i><span data-i18n="nav_organize">Panga Kurasa</span></button>
+    <button class="nav" data-go="tools"><i>⚙</i><span data-i18n="nav_tools">Zana Zote</span></button>
+    <button class="nav" data-go="about"><i>ⓘ</i><span data-i18n="nav_about">Kuhusu</span></button>
+    <div class="nav-foot">
+      <img src="img/laurel.webp" alt="" class="laurel">
+      <small>© 2026 Edwin Brown Massai</small>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- HOME -->
+    <section class="view on" id="view-home">
+      <div class="hero2" id="homeDrop">
+        <input type="file" id="homeFile" accept="application/pdf,.pdf,image/*,.docx,.xlsx,.xls,.csv,.pptx,.txt,.html,.htm" multiple hidden>
+        <img class="h2-logo" src="img/hero.webp" alt="MASSAI PROFESSIONAL CONVERTOR">
+        <div class="h2-text">
+          <div class="h2-tag" data-i18n="h2_tag">Badilisha • Toa • Tafsiri • Zaidi…</div>
+          <div class="h2-sub" data-i18n="h2_sub">Fanya kazi kwa akili, si kwa nguvu!</div>
+          <div class="h2-btns">
+            <label class="h2-btn gold" for="homeFile">📂 <span data-i18n="h2_open">Fungua faili</span></label>
+            <button class="h2-btn" data-go="scan">📷 <span data-i18n="h2_scan">Scan</span></button>
+            <button class="h2-btn" data-go="reader">📖 <span data-i18n="h2_read">Soma PDF</span></button>
+          </div>
+          <div class="h2-drop" data-i18n="drop_title">Buruta faili hapa au bofya kuchagua</div>
+        </div>
+        <img class="h2-globe" src="img/globe.webp" alt="">
+      </div>
+
+      <div class="dash">
+        <div class="tiles">
+          <button class="tile t-red" data-go="from"><img src="img/pdf.webp" alt=""><b data-i18n="tl_pdf">Kibadilishaji PDF</b><small data-i18n="tl_pdf_s">PDF kwenda Word, Excel, PowerPoint, picha…</small><i>➜</i></button>
+          <button class="tile t-green" data-tool="img2txt"><img src="img/ocr.webp" alt=""><b data-i18n="tl_ocr">Picha kwenda Maandishi</b><small data-i18n="tl_ocr_s">Toa maandishi kwenye picha (OCR)</small><i>➜</i></button>
+          <button class="tile t-blue" data-go="scan"><img src="img/scan.webp" alt=""><b data-i18n="tl_scan">Scan Nyaraka</b><small data-i18n="tl_scan_s">Scan na hifadhi kama PDF</small><i>➜</i></button>
+          <button class="tile t-purple" data-go="tx"><img src="img/mic.webp" alt=""><b data-i18n="tl_tx">Sauti kwenda Maandishi</b><small data-i18n="tl_tx_s">Andika sauti ya audio/video</small><i>➜</i></button>
+          <button class="tile t-orange" data-go="tr"><img src="img/tr.webp" alt=""><b data-i18n="tl_tr">Mtafsiri</b><small data-i18n="tl_tr_s">Tafsiri kwenda lugha yoyote</small><i>➜</i></button>
+          <button class="tile t-teal" data-go="to"><img src="img/fmt.webp" alt=""><b data-i18n="tl_fc">Kibadilishaji Faili</b><small data-i18n="tl_fc_s">Word, Excel, PPT, picha kwenda PDF</small><i>➜</i></button>
+        </div>
+        <aside class="quick">
+          <div class="q-h">⚡ <span data-i18n="q_title">Vitendo vya Haraka</span></div>
+          <button data-tool="pdf2word"><span class="qi" style="background:#2b579a">W</span><span data-i18n="q_word">PDF kwenda Word</span><i>›</i></button>
+          <button data-tool="img2txt"><span class="qi" style="background:#1EB53A">🖼</span><span data-i18n="q_ocr">Toa maandishi kwenye picha</span><i>›</i></button>
+          <button data-go="tx"><span class="qi" style="background:#7b3fb0">🎧</span><span data-i18n="q_tx">Andika sauti (Transcribe)</span><i>›</i></button>
+          <button data-go="tr"><span class="qi" style="background:#0a7ad6">🌐</span><span data-i18n="q_tr">Tafsiri maandishi</span><i>›</i></button>
+          <button data-go="scan"><span class="qi" style="background:#0d47a1">📠</span><span data-i18n="q_scan">Scan nyaraka</span><i>›</i></button>
+          <button data-tool="any2pdf"><span class="qi" style="background:#d32f2f">PDF</span><span data-i18n="q_topdf">Badilisha kwenda PDF</span><i>›</i></button>
+          <button data-tool="merge"><span class="qi" style="background:#ff8f00">⊕</span><span data-i18n="q_merge">Unganisha PDF</span><i>›</i></button>
+          <button data-tool="compress"><span class="qi" style="background:#263238">⇲</span><span data-i18n="q_comp">Bana PDF</span><i>›</i></button>
+        </aside>
+      </div>
+
+      <div class="dash3">
+        <div class="card2">
+          <div class="c2-h">🕘 <span data-i18n="recent">Faili za karibuni</span><button class="c2-link" id="libAll" data-i18n="view_all">Zote →</button></div>
+          <div id="recentList" class="rlist"></div>
+        </div>
+        <div class="card2">
+          <div class="c2-h">✅ <span data-i18n="formats">Aina za faili zinazokubalika</span></div>
+          <div class="fmts"><span class="f-pdf">PDF</span><span class="f-doc">DOC</span><span class="f-xls">XLS</span><span class="f-ppt">PPT</span><span class="f-jpg">JPG</span><span class="f-png">PNG</span><span class="f-mp3">MP3</span><span class="f-mp4">MP4</span><span class="f-txt">TXT</span><span class="f-more">•••</span></div>
+          <div class="fmts-note" data-i18n="formats_more">na nyingine nyingi…</div>
+        </div>
+        <img class="fastcard" src="img/fast.webp" alt="Fast • Secure • Reliable">
+      </div>
+
+      <h3 class="sec-title" data-i18n="all_tools">Zana zote</h3>
+      <div class="cards" id="homeCards"></div>
+    </section>
+
+    <section class="view" id="view-tx"></section>
+    <section class="view" id="view-tr"></section>
+
+    <!-- SCANNER -->
+    <section class="view" id="view-scan">
+      <!-- camera -->
+      <div class="sc-stage" id="scCam">
+        <div class="sc-video-wrap">
+          <video id="scVideo" playsinline muted autoplay></video>
+          <canvas id="scLive"></canvas>
+          <div class="sc-msg" id="scCamMsg"></div>
+        </div>
+        <div class="sc-cambar">
+          <label class="sc-round" title="Gallery"><input type="file" id="scGallery" accept="image/*" multiple hidden>🖼</label>
+          <button class="sc-shutter" id="scShot" aria-label="Capture"><i></i></button>
+          <button class="sc-round sc-stack" id="scToReview" title="Pages"><span id="scCount">0</span></button>
+        </div>
+        <div class="sc-topbar">
+          <button class="sc-chip" id="scTorch" hidden>⚡ <span data-i18n="sc_flash">Taa</span></button>
+          <button class="sc-chip" id="scAutoCrop">✂ <span data-i18n="sc_autocrop">Kata kiotomatiki</span>: <b id="scAutoTxt">ON</b></button>
+          <label class="sc-chip"><input type="file" id="scNative" accept="image/*" capture="environment" hidden>📷 <span data-i18n="sc_syscam">Kamera ya simu</span></label>
+        </div>
+      </div>
+      <!-- crop -->
+      <div class="sc-stage" id="scCrop" hidden>
+        <div class="sc-crop-wrap" id="scCropWrap">
+          <canvas id="scCropCanvas"></canvas>
+          <svg id="scQuad"></svg>
+          <canvas id="scLoupe" width="120" height="120"></canvas>
+        </div>
+        <div class="sc-bar">
+          <button class="btn" id="scRetake">↺ <span data-i18n="sc_retake">Piga tena</span></button>
+          <button class="btn" id="scDetect">◈ <span data-i18n="sc_detect">Tambua kingo</span></button>
+          <button class="btn" id="scFull">▢ <span data-i18n="sc_full">Picha nzima</span></button>
+          <button class="btn" id="scCropRot">⟳</button>
+          <button class="btn primary" id="scCropOk">✔ <span data-i18n="sc_next">Endelea</span></button>
+        </div>
+      </div>
+      <!-- review -->
+      <div class="sc-stage" id="scReview" hidden>
+        <div class="sc-preview"><img id="scBig" alt=""><div class="sc-busy" id="scBusy" hidden><div class="spinner"></div></div></div>
+        <div class="sc-filters" id="scFilters"></div>
+        <div class="sc-tools">
+          <button class="tbtn" id="scRot">⟳ <span data-i18n="sc_rotate">Zungusha</span></button>
+          <button class="tbtn" id="scRecrop">✂ <span data-i18n="sc_recrop">Kata upya</span></button>
+          <button class="tbtn" id="scLeft">◀</button><button class="tbtn" id="scRight">▶</button>
+          <button class="tbtn" id="scDel">🗑 <span data-i18n="org_del">Futa</span></button>
+          <button class="tbtn" id="scAllFilter">⧉ <span data-i18n="sc_apply_all">Tumia kwa zote</span></button>
+        </div>
+        <div class="sc-strip" id="scStrip"></div>
+        <div class="sc-bar">
+          <button class="btn" id="scAdd">＋ <span data-i18n="sc_add">Ongeza ukurasa</span></button>
+          <button class="btn blue" id="scSaveImg">🖼 <span data-i18n="sc_save_img">Picha (JPG)</span></button>
+          <button class="btn primary" id="scSavePdf">📄 <span data-i18n="sc_save_pdf">Hifadhi PDF</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- READER -->
+    <section class="view" id="view-reader">
+      <div class="rd-bar">
+        <button class="tbtn" id="rdSide" title="Sidebar">☰</button>
+        <label class="tbtn" title="Open"><input type="file" id="rdFile" accept="application/pdf,.pdf" hidden>📂</label>
+        <span class="rd-sep"></span>
+        <button class="tbtn" id="rdPrev" title="Prev">◀</button>
+        <input id="rdPage" class="rd-pg" type="text" inputmode="numeric" value="1"><span class="muted" id="rdTotal">/ 0</span>
+        <button class="tbtn" id="rdNext" title="Next">▶</button>
+        <span class="rd-sep"></span>
+        <button class="tbtn" id="rdZoomOut">−</button>
+        <select id="rdZoom"><option value="width" data-i18n="rd_fitw">Upana</option><option value="page" data-i18n="rd_fitp">Ukurasa mzima</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1">100%</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option><option value="3">300%</option><option value="4">400%</option><option value="custom" hidden>—</option></select>
+        <button class="tbtn" id="rdZoomIn">+</button>
+        <span class="rd-sep hide-sm"></span>
+        <select id="rdMode" title="View"><option value="scroll" data-i18n="rd_scroll">Kusogeza</option><option value="single" data-i18n="rd_single">Ukurasa mmoja</option><option value="book" data-i18n="rd_book">Kitabu (2)</option></select>
+        <button class="tbtn" id="rdRotate" title="Rotate">⟳</button>
+        <button class="tbtn" id="rdTheme" title="Theme">☀</button>
+        <button class="tbtn" id="rdBookmark" title="Bookmark">🔖</button>
+        <button class="tbtn" id="rdSearchBtn" title="Search">🔍</button>
+        <button class="tbtn" id="rdSpeak" title="Read aloud">🔊</button>
+        <button class="tbtn" id="rdAuto" title="Auto scroll">⏬</button>
+        <button class="tbtn" id="rdFull" title="Fullscreen">⛶</button>
+        <button class="tbtn" id="rdShot" title="Screenshot">📸</button>
+        <span class="rd-sep hide-sm"></span>
+        <button class="tbtn" id="rdEdit">✎<span class="hide-sm" data-i18n="rd_edit">Hariri</span></button>
+        <button class="tbtn" id="rdConvert">⇄<span class="hide-sm" data-i18n="rd_convert">Badilisha</span></button>
+        <button class="tbtn" id="rdPrint" title="Print">🖨</button>
+        <button class="tbtn" id="rdMore" title="More">⋮</button>
+      </div>
+      <div class="rd-searchbar" id="rdSearchBar" hidden>
+        <input type="search" id="rdSearch" data-i18n-ph="search_ph" placeholder="Tafuta maandishi…">
+        <label class="muted"><input type="checkbox" id="rdCase"> Aa</label>
+        <label class="muted"><input type="checkbox" id="rdWhole"> <span data-i18n="rd_whole">Neno zima</span></label>
+        <button class="tbtn" id="rdSPrev">▲</button><button class="tbtn" id="rdSNext">▼</button>
+        <span id="rdSInfo" class="muted"></span>
+        <button class="tbtn" id="rdSClose">✕</button>
+      </div>
+      <div class="rd-speak" id="rdSpeakBar" hidden>
+        <button class="tbtn" id="rdSpPlay">⏯</button><button class="tbtn" id="rdSpStop">⏹</button>
+        <label class="muted"><span data-i18n="rd_speed">Kasi</span> <input type="range" id="rdSpRate" min="0.5" max="2" step="0.1" value="1"></label>
+        <select id="rdSpVoice"></select>
+        <span id="rdSpInfo" class="muted"></span>
+      </div>
+      <div class="rd-body">
+        <aside class="rd-side" id="rdSidePanel">
+          <div class="rd-tabs">
+            <button class="on" data-tab="thumbs" title="Pages">▦</button>
+            <button data-tab="outline" title="Contents">☰</button>
+            <button data-tab="marks" title="Bookmarks">🔖</button>
+            <button data-tab="results" title="Search">🔍</button>
+          </div>
+          <div class="rd-tab on" id="rdThumbs"></div>
+          <div class="rd-tab" id="rdOutline"></div>
+          <div class="rd-tab" id="rdMarks"></div>
+          <div class="rd-tab" id="rdResults"></div>
+        </aside>
+        <div class="rd-scroll" id="rdScroll" tabindex="0">
+          <div class="ed-empty" id="rdEmpty">
+            <label class="dropzone">
+              <input type="file" id="rdFile2" accept="application/pdf,.pdf" hidden>
+              <div class="dz-icon">📖</div>
+              <div class="dz-title" data-i18n="rd_empty">Fungua PDF kuanza kusoma</div>
+              <div class="dz-sub" data-i18n="rd_empty2">Au chagua kutoka Faili za karibuni kwenye ukurasa wa Nyumbani</div>
+            </label>
+          </div>
+          <div class="rd-pages" id="rdPages"></div>
+        </div>
+      </div>
+      <div class="rd-foot">
+        <span id="rdName" class="rd-name"></span>
+        <input type="range" id="rdSlider" min="1" max="1" value="1">
+        <span id="rdPct" class="muted"></span>
+      </div>
+    </section>
+
+    <!-- EDITOR -->
+    <section class="view" id="view-editor">
+      <div class="ed-toolbar" id="edToolbar">
+        <div class="tg">
+          <label class="tbtn" title="Open"><input type="file" id="edFile" accept="application/pdf,.pdf" hidden>📂<span data-i18n="open">Fungua</span></label>
+          <button class="tbtn" id="edSave" title="Save">💾<span data-i18n="save">Hifadhi</span></button>
+          <button class="tbtn" id="edPrint" title="Print">🖨<span data-i18n="print">Chapisha</span></button>
+        </div>
+        <div class="tg tools" id="edTools">
+          <button class="tbtn on" data-tool="select" title="Select">➤<span data-i18n="t_select">Chagua</span></button>
+          <button class="tbtn" data-tool="edittext" title="Edit text">✎<span data-i18n="t_edittext">Hariri Maandishi</span></button>
+          <button class="tbtn" data-tool="text" title="Add text">T<span data-i18n="t_text">Ongeza Maandishi</span></button>
+          <button class="tbtn" data-tool="highlight" title="Highlight">▌<span data-i18n="t_highlight">Angazia</span></button>
+          <button class="tbtn" data-tool="ink" title="Draw">✍<span data-i18n="t_ink">Chora</span></button>
+          <button class="tbtn" data-tool="rect" title="Rectangle">▭<span data-i18n="t_rect">Mstatili</span></button>
+          <button class="tbtn" data-tool="ellipse" title="Ellipse">◯<span data-i18n="t_ellipse">Duara</span></button>
+          <button class="tbtn" data-tool="line" title="Line">╱<span data-i18n="t_line">Mstari</span></button>
+          <button class="tbtn" data-tool="arrow" title="Arrow">➝<span data-i18n="t_arrow">Mshale</span></button>
+          <button class="tbtn" data-tool="whiteout" title="Whiteout">▢<span data-i18n="t_whiteout">Futa (Whiteout)</span></button>
+          <button class="tbtn" data-tool="redact" title="Redact">■<span data-i18n="t_redact">Ficha Kabisa</span></button>
+          <button class="tbtn" data-tool="image" title="Image">🖼<span data-i18n="t_image">Picha</span></button>
+          <button class="tbtn" data-tool="sign" title="Signature">✒<span data-i18n="t_sign">Sahihi</span></button>
+          <button class="tbtn" data-tool="stamp" title="Stamp">⎔<span data-i18n="t_stamp">Muhuri</span></button>
+        </div>
+        <div class="tg">
+          <button class="tbtn" id="edUndo" title="Undo">↶</button>
+          <button class="tbtn" id="edRedo" title="Redo">↷</button>
+          <button class="tbtn" id="edDelete" title="Delete">🗑</button>
+        </div>
+        <div class="tg">
+          <button class="tbtn" id="edZoomOut">−</button>
+          <select id="edZoom">
+            <option value="fit">Fit</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1">100%</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option><option value="3">300%</option>
+          </select>
+          <button class="tbtn" id="edZoomIn">+</button>
+        </div>
+        <div class="tg search">
+          <input type="search" id="edSearch" data-i18n-ph="search_ph" placeholder="Tafuta maandishi…">
+          <button class="tbtn" id="edSearchPrev">▲</button><button class="tbtn" id="edSearchNext">▼</button>
+          <span id="edSearchInfo" class="muted"></span>
+        </div>
+      </div>
+      <div class="ed-props" id="edProps"></div>
+      <div class="ed-body">
+        <aside class="ed-thumbs" id="edThumbs"></aside>
+        <div class="ed-scroll" id="edScroll">
+          <div class="ed-empty" id="edEmpty">
+            <label class="dropzone">
+              <input type="file" id="edFile2" accept="application/pdf,.pdf" hidden>
+              <div class="dz-icon">📄</div>
+              <div class="dz-title" data-i18n="ed_empty">Fungua PDF kuanza kusoma na kuhariri</div>
+            </label>
+          </div>
+          <div class="ed-pages" id="edPages"></div>
+        </div>
+      </div>
+      <div class="ed-status"><span id="edName"></span><span id="edPageInfo"></span></div>
+    </section>
+
+    <!-- FROM PDF -->
+    <section class="view" id="view-from">
+      <h2 class="view-title" data-i18n="from_title">Badilisha PDF kwenda…</h2>
+      <div class="cards" id="fromCards"></div>
+    </section>
+
+    <!-- TO PDF -->
+    <section class="view" id="view-to">
+      <h2 class="view-title" data-i18n="to_title">Badilisha kwenda PDF</h2>
+      <div class="cards" id="toCards"></div>
+    </section>
+
+    <!-- ORGANIZE -->
+    <section class="view" id="view-organize">
+      <div class="org-bar">
+        <label class="tbtn"><input type="file" id="orgFile" accept="application/pdf,.pdf" hidden>📂<span data-i18n="open">Fungua</span></label>
+        <label class="tbtn"><input type="file" id="orgInsert" accept="application/pdf,.pdf,image/*" multiple hidden>➕<span data-i18n="org_insert">Ongeza Kurasa/Faili</span></label>
+        <button class="tbtn" id="orgBlank">▯<span data-i18n="org_blank">Ukurasa Mtupu</span></button>
+        <button class="tbtn" id="orgRotL">⟲</button><button class="tbtn" id="orgRotR">⟳</button>
+        <button class="tbtn" id="orgDup">⧉<span data-i18n="org_dup">Nakili</span></button>
+        <button class="tbtn" id="orgDel">🗑<span data-i18n="org_del">Futa</span></button>
+        <button class="tbtn" id="orgExtract">⇪<span data-i18n="org_extract">Toa Zilizochaguliwa</span></button>
+        <button class="tbtn" id="orgSelAll" data-i18n="org_selall">Chagua Zote</button>
+        <button class="tbtn" id="orgRev" data-i18n="org_rev">Geuza Mpangilio</button>
+        <button class="tbtn primary" id="orgSave">💾<span data-i18n="org_save">Hifadhi PDF Mpya</span></button>
+      </div>
+      <p class="muted pad" data-i18n="org_hint">Buruta kurasa kubadili mpangilio. Bofya kuchagua (Ctrl/Shift kwa nyingi).</p>
+      <div class="org-grid" id="orgGrid"></div>
+    </section>
+
+    <!-- TOOLS -->
+    <section class="view" id="view-tools">
+      <h2 class="view-title" data-i18n="tools_title">Zana Zote za PDF</h2>
+      <div class="cards" id="toolCards"></div>
+    </section>
+
+    <!-- TOOL RUNNER -->
+    <section class="view" id="view-run">
+      <div class="run-head">
+        <button class="iconbtn" id="runBack">←</button>
+        <div class="run-icon" id="runIcon"></div>
+        <div><h2 id="runTitle"></h2><p id="runDesc" class="muted"></p></div>
+      </div>
+      <div class="run-grid">
+        <div class="panel">
+          <div class="panel-h" data-i18n="step_files">1. Chagua faili</div>
+          <label class="dropzone" id="runDrop">
+            <input type="file" id="runFile" hidden>
+            <div class="dz-icon">⬆</div>
+            <div class="dz-title" data-i18n="drop_title">Buruta faili hapa au bofya kuchagua</div>
+            <div class="dz-sub" id="runAccept"></div>
+          </label>
+          <button class="btn ghost small" id="runUseCurrent" hidden data-i18n="use_current">Tumia PDF iliyo wazi</button>
+          <ul class="filelist" id="runFiles"></ul>
+        </div>
+        <div class="panel">
+          <div class="panel-h" data-i18n="step_opts">2. Machaguo</div>
+          <div id="runOpts" class="opts"></div>
+          <button class="btn primary big" id="runGo">▶ <span data-i18n="start">Anza</span></button>
+          <div class="progress" id="runProg" hidden><div class="bar"><i></i></div><div class="ptext"></div></div>
+        </div>
+        <div class="panel full">
+          <div class="panel-h" data-i18n="step_results">3. Matokeo</div>
+          <div class="results" id="runResults"><p class="muted" data-i18n="no_results">Matokeo yataonekana hapa.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="view" id="view-about">
+      <div class="about">
+        <img class="about-logo alogo" src="icons/icon-512.png" alt="MASSAI PROFESSIONAL CONVERTOR">
+        <h2>MASSAI <span class="pro">PROFESSIONAL</span> CONVERTOR</h2>
+        <div class="flagbar thick"></div>
+        <p class="ver">Toleo / Version 1.3.3 (2026)</p>
+        <p data-i18n="about_desc">Programu kamili ya PDF inayofanya kazi bila mtandao: kusoma, kuhariri, OCR (maandishi kwenye picha), kubadilisha kwenda Word, Excel, PowerPoint, picha, maandishi na HTML, kubadilisha faili kwenda PDF, kuunganisha, kugawanya, kubana, kulinda kwa nenosiri, sahihi, fomu na zaidi.</p>
+        <div class="maker">
+          <div class="maker-h" data-i18n="made_by">Imeundwa na</div>
+          <div class="maker-name">Edwin Brown Massai</div>
+          <div class="maker-sub">B.A. Education (Hons) • Be Well Publication</div>
+          <div class="maker-motto">“HATERS MAKE US PERFECT”</div>
+          <div class="contacts">
+            <a href="https://wa.me/255762083408" target="_blank" rel="noopener">WhatsApp: +255 762 083 408</a>
+            <a href="tel:+255711509830">Call/SMS: +255 711 509 830</a>
+            <a href="tel:+255502256">Simu: +255 502 256</a>
+            <a href="mailto:edwinmasai@gmail.com">edwinmasai@gmail.com</a>
+          </div>
+        </div>
+        <p class="copy">Edwin Brown Massai © 2026. <span data-i18n="rights">Haki zote zimehifadhiwa.</span></p>
+        <details class="credits"><summary data-i18n="credits">Maktaba huria zilizotumika</summary>
+          <p>pdf.js (Apache-2.0), pdf-lib (MIT), Tesseract.js (Apache-2.0), docx (MIT), SheetJS (Apache-2.0), PptxGenJS (MIT), JSZip (MIT), Mammoth (BSD-2), DejaVu Fonts.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="appfoot">
+  <span class="sb-ok">✔ <span data-i18n="ready">Tayari kutumika…</span></span>
+  <span class="sb-sp"></span>
+  <button class="sb-lang" id="sbLang">🌐 <span data-i18n="lang_name">Lugha: Kiswahili</span></button>
+  <span class="sb-flag"></span><span class="hide-sm">TZ</span>
+  <span class="sb-ver">v1.3.3</span>
+</footer>
+<nav class="bnav" id="bnav">
+  <button data-go="home"><i>⌂</i><span data-i18n="nav_home">Nyumbani</span></button>
+  <button data-go="reader"><i>📁</i><span data-i18n="bn_files">Faili</span></button>
+  <button data-go="from" class="bn-fab"><img src="img/intro_m.webp" alt=""><span data-i18n="bn_conv">Badilisha</span></button>
+  <button data-go="tools"><i>🛠</i><span data-i18n="nav_tools">Zana</span></button>
+  <button data-go="scan"><i>📷</i><span data-i18n="nav_scan">Scanner</span></button>
+</nav>
+
+<!-- Modal -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-box">
+    <div class="modal-h"><span id="modalTitle"></span><button class="iconbtn" id="modalX">✕</button></div>
+    <div class="modal-b" id="modalBody"></div>
+    <div class="modal-f" id="modalFoot"></div>
+  </div>
+</div>
+<div class="busy" id="busy" hidden><div class="busy-box"><div class="spinner"></div><div id="busyText"></div><div class="bar"><i id="busyBar"></i></div></div></div>
+<div class="toasts" id="toasts"></div>
+
+<script src="lib/pdf.min.js"></script>
+<script src="lib/pdf-lib.min.js"></script>
+<script src="lib/fontkit.umd.min.js"></script>
+<script src="lib/jszip.min.js"></script>
+<script src="lib/docx.js"></script>
+<script src="lib/xlsx.full.min.js"></script>
+<script src="lib/pptxgen.bundle.js"></script>
+<script src="lib/mammoth.browser.min.js"></script>
+<script src="tess/tesseract.min.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/util.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/typeset.js"></script>
+<script src="js/convert.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/printer.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/organize.js"></script>
+<script src="js/library.js"></script>
+<script src="js/reader.js"></script>
+<script src="js/scanner.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/transcriber.js"></script>
+<script src="js/translator.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

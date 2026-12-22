@@ -1,0 +1,10 @@
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: credentialless
+/.well-known/assetlinks.json
+  Content-Type: application/json
+  Access-Control-Allow-Origin: *
+/assetlinks.json
+  Content-Type: application/json
+/lib/transformers/*.wasm
+  Content-Type: application/wasm
